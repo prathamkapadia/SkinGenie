@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Your Selfie</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            
+        }
+
+        .wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 90%;
+            max-width: 1200px;
+            background-color: rgba(255, 255, 255, 0.8); /* Semi-transparent background for readability */
+            border-radius: 12px;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+            padding: 20px;
+        }
+
+        .form-container {
+            width: 50%;
+            padding: 40px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        input[type="file"] {
+            margin: 20px 0;
+        }
+
+        button {
+            background-color: #007bff;
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .image-container {
+            width: 50%;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+        }
+
+        @media screen and (max-width: 768px) {
+            .wrapper {
+                flex-direction: column;
+            }
+
+            .form-container, .image-container {
+                width: 100%;
+            }
+
+            .image-container img {
+                height: 200px;
+                object-fit: cover;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <!-- Image Section -->
+        <div class="image-container">
+            <img src="C:/Users/kapad/Documents/skin_genie/static/images/WhatsApp Image 2024-10-21 at 21.51.11.jpeg";
+            " alt="Upload Image">
+        </div>
+
+        <!-- Form Section -->
+        <div class="form-container">
+            <h2>TAKE A SELFIE</h2>
+            <p>For a perfect analysis, please follow the following guidelines:</p>
+            <ul>
+                <li>Remove your glasses. Works best without makeup.</li>
+                <li>Pull your hair back.</li>
+                <li>Face the camera and keep your expression neutral.</li>
+                <li>Stay in a well-lighted environment, preferably with natural light.</li>
+                <li>Skin Genius needs to access your camera to provide a personalized experience based on your selfie.</li>
+                <li>Your selfie will not be stored in our database.</li>
+            </ul>
+            <label for="fileUpload">Upload a picture:</label>
+            <input type="file" id="fileUpload" accept="image/*">
+            <button type="button" id="uploadBtn">Upload</button>
+        </div>
+    </div>
+
+    <script>
+        const uploadBtn = document.getElementById('uploadBtn');
+        
+        uploadBtn.addEventListener('click', function() {
+            const fileInput = document.getElementById('fileUpload');
+            if (fileInput.files.length === 0) {
+                alert("Please select an image to upload.");
+            } else {
+                alert("Image uploaded successfully!");
+                // Implement further upload logic here
+            }
+        });
+    </script>
+</body>
+</html>

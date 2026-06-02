@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Take a Skin Test</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 90%;
+            max-width: 1200px;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            padding: 0;
+        }
+
+        .form-container {
+            background-color: #fff;
+            padding: 40px;
+            width: 50%;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 2em;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 1.1em;
+            margin-bottom: 8px;
+            text-align: left;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 16px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+
+        .gender-container, .skin-type-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .gender-container img, .skin-type-container img {
+            margin-left: 10px;
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+        }
+
+        button {
+            background-color: #007bff;
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.2em;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .image-container {
+            width: 50%;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .error-message {
+            color: red;
+            font-size: 0.9em;
+            display: none;
+            text-align: left;
+        }
+
+        /* Modal styling */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            width: 500px;
+            max-width: 90%;
+            text-align: center;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal h3 {
+            color: #000;
+            font-size: 1.7em;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .modal p {
+            font-size: 1em;
+            color: #555;
+            text-align: left;
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        .modal input[type="checkbox"] {
+            margin-right: 8px;
+        }
+
+        .modal button {
+            margin-top: 20px;
+            background-color: #f48fb1;
+            color: #fff;
+            padding: 12px;
+            border: none;
+            font-size: 1.1em;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: background-color 0.3s ease;
+            width: 100%;
+        }
+
+        .modal button:disabled {
+            background-color: #f8bbd0;
+        }
+
+        .modal button:hover:not(:disabled) {
+            background-color: #f06292;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 1.5em;
+            cursor: pointer;
+            color: #555;
+        }
+
+        a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 0.95em;
+            text-align: left;
+        }
+
+        .checkbox-container input[type="checkbox"] {
+            margin-right: 8px;
+        }
+
+        .checkbox-container label {
+            display: inline;
+            color: #333;
+        }
+
+        .checkbox-container a {
+            color: #007bff;
+            text-decoration: none;
+            margin-left: 5px;
+        }
+
+        .checkbox-container a:hover {
+            text-decoration: underline;
+        }
+
+        @media screen and (max-width: 768px) {
+            .wrapper {
+                flex-direction: column;
+            }
+
+            .form-container, .image-container {
+                width: 100%;
+            }
+
+            .image-container img {
+                height: 200px;
+                object-fit: cover;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <!-- Form Section -->
+        <div class="form-container">
+            <h2>Tell Us About Yourself</h2>
+            <form id="skinTestForm">
+                <!-- Gender Selection -->
+                <label for="gender">Gender:</label>
+                <div class="gender-container">
+                    <select id="gender" name="gender" required>
+                        <option value="" disabled selected>Select your gender</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                    </select>
+                    <img id="genderImage" src="" alt="Gender Icon" style="display:none;">
+                </div>
+
+                <!-- Age Input -->
+                <label for="age">Age:</label>
+                <input type="number" id="age" name="age" placeholder="Enter your age" required>
+                <div class="error-message" id="ageError">You must be 18 years or older to take the skin test.</div>
+
+                <!-- Skin Type Selection -->
+                <label for="skin_type">Skin Type:</label>
+                <div class="skin-type-container">
+                    <select id="skin_type" name="skin_type" required>
+                        <option value="" disabled selected>Select your skin type</option>
+                        <option value="normal">Normal</option>
+                        <option value="oily">Oily</option>
+                        <option value="dry">Dry</option>
+                        <option value="combination">Combination</option>
+                    </select>
+                    <img id="skinTypeImage" src="" alt="Skin Type Icon" style="display:none;">
+                </div>
+
+                <button type="button" id="analyzeBtn">Analyze Your Skin</button>
+            </form>
+        </div>
+
+        <!-- Image Section -->
+        <div class="image-container">
+            <img src="C:/Users/kapad/Documents/skin_genie/static/images/urself.png" alt="Skin Test Image">
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="disclaimerModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3>We do not store your selfie</h3>
+            <p>Consultation experience for general skincare advice and product information only. Your picture is not stored and will be deleted immediately after the analysis. You confirm that you are above 18 years of age and grant your consent for the processing of your personal data.</p>
+    
+            <div class="checkbox-container">
+                <input type="checkbox" id="privacyPolicyCheckbox">
+                <label for="privacyPolicyCheckbox">I understand and accept <a href="#">Privacy Policy</a></label>
+            </div>
+            <div class="checkbox-container">
+                <input type="checkbox" id="termsCheckbox">
+                <label for="termsCheckbox">I understand and accept <a href="#">Terms & Conditions</a></label>
+            </div>
+            
+            <button id="consentBtn" disabled>I consent</button>
+        </div>
+    </div>
+    
+
+    <script>
+        const ageInput = document.getElementById('age');
+        const ageError = document.getElementById('ageError');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+
+        // Age validation: 18 years or older
+        ageInput.addEventListener('input', function() {
+            if (ageInput.value < 18) {
+                ageError.style.display = 'block';
+                analyzeBtn.disabled = true;
+            } else {
+                ageError.style.display = 'none';
+                analyzeBtn.disabled = false;
+            }
+        });
+
+        // Gender selection logic
+        const genderSelect = document.getElementById('gender');
+        const genderImage = document.getElementById('genderImage');
+
+        genderSelect.addEventListener('change', function() {
+            if (genderSelect.value === 'male') {
+                genderImage.src = "C:/Users/kapad/Documents/skin_genie/static/images/male.png";
+                genderImage.style.display = 'block';
+            } else if (genderSelect.value === 'female') {
+                genderImage.src = "C:/Users/kapad/Documents/skin_genie/static/images/female.png";
+                genderImage.style.display = 'block';
+            } else {
+                genderImage.style.display = 'none';
+            }
+        });
+
+        // Skin type selection logic
+        const skinTypeSelect = document.getElementById('skin_type');
+        const skinTypeImage = document.getElementById('skinTypeImage');
+
+        skinTypeSelect.addEventListener('change', function() {
+            if (skinTypeSelect.value === 'normal') {
+                skinTypeImage.src = "C:/Users/kapad/Documents/skin_genie/static/images/normal.jpg";
+                skinTypeImage.style.display = 'block';
+            } else if (skinTypeSelect.value === 'oily') {
+                skinTypeImage.src = "C:/Users/kapad/Documents/skin_genie/static/images/oily.jpg";
+                skinTypeImage.style.display = 'block';
+            } else if (skinTypeSelect.value === 'dry') {
+                skinTypeImage.src = "C:/Users/kapad/Documents/skin_genie/static/images/dry.jpg";
+                skinTypeImage.style.display = 'block';
+            } else if (skinTypeSelect.value === 'combination') {
+                skinTypeImage.src = "C:/Users/kapad/Documents/skin_genie/static/images/combination.jpg";
+                skinTypeImage.style.display = 'block';
+            } else {
+                skinTypeImage.style.display = 'none';
+            }
+        });
+
+        // Modal logic
+        const modal = document.getElementById('disclaimerModal');
+        const closeModal = document.querySelector('.close-btn');
+        const consentBtn = document.getElementById('consentBtn');
+        const privacyPolicyCheckbox = document.getElementById('privacyPolicyCheckbox');
+        const termsCheckbox = document.getElementById('termsCheckbox');
+
+        analyzeBtn.addEventListener('click', function() {
+            if (ageInput.value >= 18) {
+                modal.style.display = 'flex';
+            }
+        });
+
+        closeModal.addEventListener('click', function() {
+            modal.style.display = 'none';
+        });
+
+        privacyPolicyCheckbox.addEventListener('change', checkConsent);
+        termsCheckbox.addEventListener('change', checkConsent);
+
+        function checkConsent() {
+            if (privacyPolicyCheckbox.checked && termsCheckbox.checked) {
+                consentBtn.disabled = false;
+            } else {
+                consentBtn.disabled = true;
+            }
+        }
+
+        consentBtn.addEventListener('click', function() {
+            modal.style.display = 'none';
+            alert("Consent given. Your skin analysis will proceed.");
+            window.location.href = "upload.html"; // Redirect to upload page after consent
+        });
+    </script>
+</body>
+</html>
+
